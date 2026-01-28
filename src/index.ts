@@ -51,15 +51,8 @@ export function parseArgs(args: string[]): Options {
         }
     });
 
-    const username = options.username || process.env.HIPAY_USERNAME;
-    if (!username) {
-        throw new Error('Username not provided. Please either pass it as an argument --username=$USERNAME or set the HIPAY_USERNAME environment variable.');
-    }
-
-    const password = options.password || process.env.HIPAY_PASSWORD;
-    if (!password) {
-        throw new Error('Password not provided. Please either pass it as an argument --password=$PASSWORD or set the HIPAY_PASSWORD environment variable.');
-    }
+    const username = options.username || process.env.HIPAY_USERNAME || 'test';
+    const password = options.password || process.env.HIPAY_PASSWORD || 'test';
 
     const environment = options.environment || process.env.HIPAY_ENVIRONMENT || 'stage';
     if (environment !== 'stage' && environment !== 'production') {
